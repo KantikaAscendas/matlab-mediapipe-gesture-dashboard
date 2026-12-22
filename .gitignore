@@ -1,0 +1,13 @@
+shape_net.mat
+gesture_recognizer.task
+selfie_segmenter.tflite
+.venv/
+__pycache__/
+*.asv
+*.mp4
+*.log
+*.csv
+agentic-toolkit-installer.exe
+mcp_probe.py
+post_th.md
+
