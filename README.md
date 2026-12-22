@@ -98,13 +98,3 @@ run_shape_sorter
 The Python webcam index defaults to `0`. If needed, use `run_shape_sorter(fullfile(pwd,".venv","Scripts","python.exe"),fullfile(pwd,"gesture_recognizer.task"),1)` for camera index `1`. Restart MATLAB if a different Python interpreter is already loaded. Close the figure to stop.
 
 For a short integration check without keeping the window open, pass `3` as the fourth argument to process three frames.
-
-## What to test before publishing
-
-For the main dashboard, record a take that visibly shows thumbs up, thumbs down, and open palm changing the MATLAB counters. If using a virtual background, check the presenter and hands remain visible at the edges. Report only results you observed.
-
-For the optional shape sorter, try each shape under several lighting conditions and verify the prediction before giving a thumbs up. Check that an open palm resets the bin and that a single accidental gesture frame does not trigger an action. The shape model is trained on clean synthetic examples, so real paper shapes may need additional training data.
-
-For a validation run, pass a fifth argument such as `fullfile(pwd,"validation_events.csv")` to `run_shape_sorter`. It logs changes in the shape prediction, gesture label, and selected bin without saving webcam images. Close the figure to finish the run.
-
-The webcam feed and generated `shape_net.mat` stay local. MediaPipe's model runs locally once downloaded.
