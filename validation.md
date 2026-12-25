@@ -16,3 +16,9 @@ The project was developed and checked on Windows with MATLAB R2026b Update 3, MA
 - `run_shape_sorter` completed a three-frame webcam integration check. Classification accuracy on physical paper shapes has not been measured.
 
 Downloaded models, the trained network, webcam recordings, and event logs are local files excluded from this repository. See the [README](README.md) for setup and usage.
+
+## Dependency correction (2026-12-25)
+
+- The original `opencv-python==5.1.0` pin failed pip resolution. The corrected requirements pin `mediapipe==1.5.0` and its required OpenCV variant, `opencv-contrib-python==5.1.0.95`.
+- A fresh Linux x64 Python 3.11.18 virtual environment installed the corrected requirements; `pip check` and `check_python_setup.py` passed. With the official gesture model and synthetic blank frames, the real MediaPipe recognizer and existing Python JPEG/JSON bridge processed three frames correctly without a physical webcam.
+- A Windows x64 CPython 3.11 wheel-resolution dry run passed. This checks package availability, not installation or execution on Windows. The dependency correction has not been rerun in MATLAB or with a physical webcam; the previous Windows verification above remains separate.

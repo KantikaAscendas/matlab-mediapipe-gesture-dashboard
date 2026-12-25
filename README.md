@@ -27,14 +27,24 @@ The main gesture dashboard uses base MATLAB and pretrained MediaPipe models. The
 - Windows, MATLAB R2024a or newer, Python 3.11, and a webcam.
 - For the optional shape classifier: Image Processing Toolbox and Deep Learning Toolbox.
 
-From the repository directory in PowerShell:
+From the repository directory in PowerShell (for an existing setup, close MATLAB and rename the old `.venv` directory first so the following creates a fresh environment):
 
 ```powershell
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pip check
+.venv\Scripts\python check_python_setup.py
 ```
 
-Download the [Gesture Recognizer model](https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task) to the repository directory as `gesture_recognizer.task`. The model file is excluded from Git.
+The requirements use `opencv-contrib-python` (which provides `cv2`), not the separate `opencv-python` package. Use a fresh virtual environment if an older setup installed both variants; they share the same module name.
+
+Download the [Gesture Recognizer model](https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task) to the repository directory as `gesture_recognizer.task`. The model file is excluded from Git. Optionally verify the actual Python recognition and frame bridge without opening a webcam:
+
+```powershell
+.venv\Scripts\python check_python_setup.py --model gesture_recognizer.task
+```
+
+This checks blank synthetic frames, not gesture recognition accuracy or MATLAB integration.
 
 Open the repository directory in MATLAB and run:
 
